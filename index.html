@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤗 Smolagents MVP — Next-Gen Code-Action Agent Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="navbar glass">
+            <div class="logo">
+                <span class="emoji">🤗</span>
+                <span class="brand">Smolagents <span class="badge">MVP / POC</span></span>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn active" data-tab="playground">⚡ CodeAgent Simulator</button>
+                <button class="nav-btn" data-tab="comparison">⚔️ Smolagents vs Others</button>
+                <button class="nav-btn" data-tab="multiagent">🤖 Multi-Agent Graph</button>
+                <button class="nav-btn" data-tab="architecture">🔬 AST Security & Specs</button>
+            </nav>
+            <div class="hf-tag">Hugging Face Ecosystem</div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <!-- TAB 1: CODEAGENT PLAYGROUND SIMULATOR -->
+            <section id="tab-playground" class="tab-pane active">
+                <div class="hero-card glass">
+                    <h1>Code-Action Agent Execution Engine</h1>
+                    <p>Smolagents replaces brittle JSON tool calling with direct Python code generation. Watch how the agent plans, writes Python code, and runs it safely inside an AST interpreter.</p>
+                </div>
+
+                <div class="playground-grid">
+                    <!-- Left: Control Panel & Tools -->
+                    <div class="card glass shadow">
+                        <h3>🛠️ Registered Agent Tools</h3>
+                        <div class="tools-list">
+                            <div class="tool-chip">
+                                <code>@tool fetch_stock_price(ticker)</code>
+                                <span class="desc">Mock stock ticker price lookup</span>
+                            </div>
+                            <div class="tool-chip">
+                                <code>@tool calculate_growth_rate(v1, v2)</code>
+                                <span class="desc">Percentage growth rate calculator</span>
+                            </div>
+                            <div class="tool-chip">
+                                <code>@tool calculate_portfolio_value(shares)</code>
+                                <span class="desc">Computes weighted portfolio sum</span>
+                            </div>
+                        </div>
+
+                        <h3>💬 Sample Agent Queries</h3>
+                        <div class="preset-queries">
+                            <button class="query-btn" onclick="runPreset('portfolio')">📈 Portfolio Value & Contribution</button>
+                            <button class="query-btn" onclick="runPreset('growth')">📊 Revenue Growth Rate (1500 to 2450)</button>
+                            <button class="query-btn" onclick="runPreset('loop')">🔄 Multi-step Stock Analysis Loop</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Execution Trace Viewer -->
+                    <div class="card glass shadow trace-card">
+                        <div class="card-header">
+                            <h3>🔍 Live Execution Trace & AST Sandbox Output</h3>
+                            <button class="run-btn" id="run-sim-btn" onclick="executeCurrentSim()">▶️ Run Smolagents Step</button>
+                        </div>
+
+                        <div class="trace-container" id="trace-output">
+                            <div class="trace-placeholder">
+                                Select or enter a query above and click <strong>Run Smolagents Step</strong> to see Python code generation and execution in action.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: SMOLAGENTS VS OTHERS COMPARISON -->
+            <section id="tab-comparison" class="tab-pane">
+                <div class="hero-card glass">
+                    <h1>Smolagents vs. Traditional Agent Libraries</h1>
+                    <p>Why Hugging Face created Smolagents: Eliminating JSON schema friction, reducing token overhead, and unlocking native Python expressiveness.</p>
+                </div>
+
+                <div class="comparison-grid">
+                    <div class="card glass chart-card">
+                        <h3>📊 Context Token Overhead Comparison</h3>
+                        <canvas id="tokenChart"></canvas>
+                    </div>
+
+                    <div class="card glass chart-card">
+                        <h3>⏱️ Round-Trip Step Reduction</h3>
+                        <canvas id="stepChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="table-card glass shadow margin-top">
+                    <h3>⚔️ Feature Matrix: Smolagents vs LangGraph vs CrewAI vs AutoGen</h3>
+                    <div class="table-wrapper">
+                        <table class="matrix-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature Dimension</th>
+                                    <th class="highlight">🤗 Smolagents</th>
+                                    <th>🦜 LangGraph</th>
+                                    <th>🚣 CrewAI</th>
+                                    <th>🤖 Microsoft AutoGen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Primary Action Paradigm</strong></td>
+                                    <td class="highlight"><strong>Python Code Generation</strong></td>
+                                    <td>JSON Function Schema</td>
+                                    <td>JSON Tool Calls</td>
+                                    <td>Conversational / Code</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Library Footprint</strong></td>
+                                    <td class="highlight"><strong>Ultra-Light (&lt;1,000 Lines)</strong></td>
+                                    <td>Heavy / Modular</td>
+                                    <td>Medium</td>
+                                    <td>Heavy (v0.4 rewrite)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Multi-Step Loops</strong></td>
+                                    <td class="highlight"><strong>Native Python <code>for</code> / <code>while</code></strong></td>
+                                    <td>Graph Cycle Nodes</td>
+                                    <td>Sequential / Manager</td>
+                                    <td>Group Chat Rounds</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Security Model</strong></td>
+                                    <td class="highlight"><strong>AST Interpreter / E2B Sandbox</strong></td>
+                                    <td>User Validation</td>
+                                    <td>Python REPL</td>
+                                    <td>Docker Sandboxes</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hugging Face Hub Integration</strong></td>
+                                    <td class="highlight"><strong>Native First-Class</strong></td>
+                                    <td>Third-Party</td>
+                                    <td>Custom Tools</td>
+                                    <td>Third-Party</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: MULTI-AGENT ORCHESTRATION -->
+            <section id="tab-multiagent" class="tab-pane">
+                <div class="hero-card glass">
+                    <h1>ManagedAgent Multi-Agent Delegation</h1>
+                    <p>Smolagents supports clean multi-agent orchestration where a Manager CodeAgent calls specialized worker agents via Python function calls.</p>
+                </div>
+
+                <div class="multiagent-diagram glass shadow">
+                    <div class="agent-node manager-node">
+                        <span class="node-icon">🧠</span>
+                        <h4>Manager CodeAgent</h4>
+                        <p>Orchestrates high-level goal and writes Python delegation code</p>
+                    </div>
+
+                    <div class="arrows">
+                        <div class="arrow-line"><code>news_analyst(...)</code> ➔</div>
+                        <div class="arrow-line"><code>risk_evaluator(...)</code> ➔</div>
+                    </div>
+
+                    <div class="workers-column">
+                        <div class="agent-node worker-node">
+                            <span class="node-icon">📰</span>
+                            <h4>ManagedAgent: news_analyst</h4>
+                            <p>Searches and summarizes earnings & financial news</p>
+                        </div>
+                        <div class="agent-node worker-node">
+                            <span class="node-icon">⚖️</span>
+                            <h4>ManagedAgent: risk_evaluator</h4>
+                            <p>Computes risk ratings from volatility & debt metrics</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: ARCHITECTURE & AST SECURITY -->
+            <section id="tab-architecture" class="tab-pane">
+                <div class="hero-card glass">
+                    <h1>AST Security Engine & Technical Architecture</h1>
+                    <p>How Smolagents safely executes model-generated Python code without dangerous raw <code>eval()</code> vulnerability.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card glass">
+                        <h3>🔒 Safe AST Code Interpreter</h3>
+                        <ul class="feature-list">
+                            <li><strong>Abstract Syntax Tree (AST) Parsing:</strong> Smolagents parses generated Python code into an AST node tree before execution.</li>
+                            <li><strong>Operation Whitelisting:</strong> Only safe operations (math, variable assignments, tool invocations, print statements) are permitted.</li>
+                            <li><strong>Forbidden Imports Blocked:</strong> Direct <code>import os</code>, <code>subprocess</code>, or network sockets are intercepted and rejected unless explicitly whitelisted.</li>
+                            <li><strong>Remote E2B Sandbox Option:</strong> For production workloads, execution can be seamlessly offloaded to cloud sandboxes.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card glass">
+                        <h3>⚡ Core Advantages Summary</h3>
+                        <ul class="feature-list">
+                            <li><strong>30–50% Context Token Reduction:</strong> Code actions consolidate multiple tool calls into single Python scripts.</li>
+                            <li><strong>Zero JSON Parsing Failures:</strong> Avoids invalid JSON formatting errors from LLMs.</li>
+                            <li><strong>Minimalistic Design:</strong> Entire framework core is readable in under 30 minutes.</li>
+                            <li><strong>Seamless Hugging Face Tools:</strong> Instant access to thousands of Hub tools & spaces.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
